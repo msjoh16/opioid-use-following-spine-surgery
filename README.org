@@ -3,4 +3,18 @@ This repository for a project using the All of Us databank. This code is meant t
 
 No personally identifiable information is stored in this repository.
 
+** Running the workbook
+opioid phenotype processing.ipynb (adjust timeline for opioid use and procedures for analysis_
+            ↓
+opioid phenotype GWAS.ipynb (run only if you need the SNPs)
+            ↓
+clinical predictor processing.ipynb
+            ↓
+opioid snp dataset.ipynb
+            ↓
+opioid machine learning model.ipynb
 
+Use cohort statistics processing.ipynb to get cohort data.
+Use GWAS data viewer.ipynb to generate GWAS plots if the annotated matrix table is stored.
+
+** Adjusting timeline for opioid use
