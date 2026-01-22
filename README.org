@@ -3,7 +3,49 @@ This repository for a project using the All of Us databank. This code is meant t
 
 No personally identifiable information is stored in this repository.
 
-** Running the workbook
+** Pipeline
+#+BEGIN_EXAMPLE
+┌─────────────────────────────────────────────────────┐
+│ Notebook: opioid phenotype processing.ipynb         │
+│ Output: opioid_phenotypes.tsv,                      │
+│         spine_datetime.tsv                          │
+└┬───┬──────────────────────┬──────────────────────┬──┘     
+ │   │                      │                      │
+ │   │  ┌───────────────────┴───────────────────┐  │
+ │   │  │ Notebook: opioid phenotype GWAS.ipynb │  │
+ │   │  │ Input: opioid_phenotypes.tsv          │  │
+ │   │  │ Output: <date>.gwas_results.ht        │  │
+ │   │  └───────────────────┬───────────────────┘  │
+ │   │                      │                      │
+ │   │  ┌───────────────────┴──────────────┐       │
+ │   │  │ Notebook: GWAS data viewer.ipynb │       │
+ │   │  │ Input: <date>.gwas_results.ht    │       │
+ │   │  │ Output: sorted_snv.tsv           │       │
+ │   │  └───────────────────┬──────────────┘       │
+ │   │                      │                      │
+ │  ┌┴──────────────────────┴───────────────────┐  │
+ │  │ Notebook: validation snv extraction.ipynb │  │
+ │  │ Input: opioid_phenotypes.tsv,             │  │
+ │  │        sorted_snv.tsv                     │  │
+ │  │ Output: validation_genome_variants.tsv    │  │
+ │  └─────┬─────────────────────────────────────┘  │
+ │        │                                        │
+ │        │      ┌─────────────────────────────────┴─────────────┐
+ │        │      │ Notebook: clinical predictor processing.ipynb │
+ │        │      │ Input: spine_datetime.tsv                     │
+ │        │      │ Output: opioid_clinical_predictors.tsv        │
+ │        │      └─────────────────┬─────────────────────────────┘
+ │        │                        │
+┌┴────────┴────────────────────────┴────────────┐
+│ Notebook: opioid machine learning model.ipynb │
+│ Input: opioid_phenotypes.tsv,                 │
+│        opioid_clinical_predictors.tsv         │
+│        validation_genome_variants.tsv         │
+└───────────────────────────────────────────────┘
+
+#+END_EXAMPLE
+
+
 opioid phenotype processing.ipynb (adjust timeline for opioid use and procedures for analysis_
             ↓
 opioid phenotype GWAS.ipynb (run only if you need the SNPs)
